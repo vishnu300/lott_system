@@ -1,0 +1,100 @@
+# Indian Equity Intelligence Fund - initial investment policy.
+# Loaded once as version 1 of `fund_settings`. After that, changes are made by
+# the Fund Manager (dashboard Settings page or `ief policy set`) and stored as
+# new signed versions; this file is never re-read over an existing policy.
+
+fund:
+  name: Indian Equity Intelligence Fund
+  market: India
+  exchanges: [NSE, BSE]
+  horizon_years: {min: 5, max: 10}
+  risk_appetite: HIGH
+  starting_capital_inr: 100000          # "below 1 lakh" - set your actual figure
+  monthly_contribution_inr: {min: 5000, max: 10000}
+  objective: Long-term capital appreciation
+  philosophy:
+    - Growth at a Reasonable Price (GARP)
+    - Quality investing
+    - Fundamental analysis
+    - Value-based valuation
+    - Long-term business ownership
+    - Controlled exposure to high-growth opportunities
+  quality_priorities:
+    - Consistent revenue growth
+    - Sustainable earnings growth
+    - Strong cash generation
+    - Efficient capital allocation
+    - High or improving ROCE and ROE
+    - Manageable debt
+    - Credible management
+    - Strong competitive advantages
+    - Sustainable business models
+    - Reasonable valuations
+
+sector_targets_pct:
+  Banking & Financial Services: 15
+  Healthcare & Pharmaceuticals: 20
+  IT & Technology: 15
+  Capital Goods & Industrials: 15
+  Consumer Goods: 15
+  Automobile & Auto Components: 10
+  Energy & Power: 5
+  Metals, Mining & Materials: 5
+
+limits:
+  max_single_stock_pct: 20              # of direct-equity value
+  sector_drift_review_pp: 10            # flag when actual differs from target by more
+  max_cost_drag_pct: 1.0                # warn when charges exceed this % of a trade
+  min_trade_value_inr: 1000
+
+benchmarks:
+  primary: Nifty 500 TRI
+  comparison: [Nifty 50 TRI, Nifty 500 TRI, Nifty Midcap 150 TRI]
+  risk_free_rate_pct: 6.5               # used for Sharpe/Sortino; set to current 91-day T-bill
+
+alert_thresholds:
+  promoter_pledge_amber_pct: 5
+  promoter_pledge_red_pct: 20
+  debt_to_equity_red: 1.5               # non-financials only
+  interest_coverage_red: 2.0
+  drawdown_review_pct: 25               # triggers a *review*, never an automatic sell
+  valuation_pe_vs_5y_median_red: 1.5
+
+# Statutory and broker charges for equity delivery. Verify against your
+# broker's contract note - these are defaults, not facts about your account.
+costs:
+  last_verified: "2026-11-30"
+  brokerage_delivery_pct: 0.0
+  brokerage_delivery_max_inr: 0.0
+  stt_delivery_pct: 0.1                 # buy and sell
+  exchange_txn_pct: {NSE: 0.00307, BSE: 0.00375}
+  sebi_fee_per_crore_inr: 10
+  stamp_duty_buy_pct: 0.015
+  gst_pct: 18
+  dp_charge_per_sell_scrip_inr: 15.34   # broker/DP specific, incl. GST
+
+# Estimates only - not tax advice.
+tax:
+  last_verified: "2026-11-30"
+  ltcg_rate_pct: 12.5
+  ltcg_exemption_inr: 125000
+  stcg_rate_pct: 20
+  long_term_holding_days: 365           # held MORE than 12 months
+  cess_pct: 4
+
+research_frequency:
+  news: daily
+  sector_reports: weekly
+  portfolio_review: monthly
+  results_review: quarterly
+  fund_review: annually
+
+data_sources:
+  nse_mcp: {enabled: true}             # NSE's official MCP servers (no key)
+  amfi_nav: {enabled: true}
+  screener_export_import: {enabled: true}   # files you export yourself
+  rss_news: {enabled: true}
+  bse_announcements: {enabled: false}  # unofficial endpoint - opt in deliberately
+  upstox: {enabled: false}             # needs your Upstox API app (read-only)
+
+timezone: Asia/Kolkata
